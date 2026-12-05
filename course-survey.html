@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Feedback Survey</title>
+</head>
+<body>
+
+    <h1>Course Feedback Survey</h1>
+    <p>Your feedback helps us improve! Please fill out this survey.</p>
+
+    <form action="/submit-survey" method="POST">
+
+        <!-- ======================================= -->
+        <!-- TODO 1: معلومات الطالب -->
+        <!-- ======================================= -->
+        <!-- <fieldset> -->
+       
+<fieldset>
+    <legend>Student Information</legend>
+
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required>
+    <br><br>
+
+    <label for="student-id">Student ID:</label>
+    <input type="text" id="student-id" name="student-id"
+           pattern="[0-9]{7,9}"
+           title="7-9 digit student ID" required>
+    <br><br>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email">
+    <br><br>
+
+    <label for="course">Course:</label>
+    <select id="course" name="course">
+        <option value="Web Dev 1">Web Dev 1</option>
+        <option value="Database Systems">Database Systems</option>
+        <option value="Algorithms">Algorithms</option>
+        <option value="Data Structures">Data Structures</option>
+    </select>
+</fieldset>
+
+
+        <!-- </fieldset> -->
+
+
+        <!-- ======================================= -->
+        <!-- TODO 2: تقييم المساق -->
+        <!-- ======================================= -->
+        <!-- <fieldset> -->
+        <!--     <legend>Course Rating</legend> -->
+        <!-- -->
+        <!--     <p>Overall Rating:</p> -->
+        <!--     Excellent / Good / Average / Poor  (radio, name="overall") -->
+        <!-- -->
+        <!--     <p>Instructor Rating:</p> -->
+        <!--     Excellent / Good / Average / Poor  (radio, name="instructor") -->
+        <!-- -->
+        <!--     <p>Content Quality:</p> -->
+        <!--     Excellent / Good / Average / Poor  (radio, name="content") -->
+        <!-- -->
+        <!--     <p>Difficulty Level:</p> -->
+        <!--     <label for="difficulty">Too Easy (1) --- Very Hard (5)</label> -->
+        <!--     <input type="range" id="difficulty" name="difficulty" -->
+        <!--            min="1" max="5" value="3"> -->
+        <!-- </fieldset> -->
+         <fieldset>
+
+
+    <legend>Course Rating</legend>
+
+    <p>Overall Rating:</p>
+    <input type="radio" id="overall-excellent" name="overall" value="Excellent">
+    <label for="overall-excellent">Excellent</label>
+
+    <input type="radio" id="overall-good" name="overall" value="Good">
+    <label for="overall-good">Good</label>
+
+    <input type="radio" id="overall-average" name="overall" value="Average">
+    <label for="overall-average">Average</label>
+
+    <input type="radio" id="overall-poor" name="overall" value="Poor">
+    <label for="overall-poor">Poor</label>
+
+    <p>Instructor Rating:</p>
+    <input type="radio" id="instructor-excellent" name="instructor" value="Excellent">
+    <label for="instructor-excellent">Excellent</label>
+
+    <input type="radio" id="instructor-good" name="instructor" value="Good">
+    <label for="instructor-good">Good</label>
+
+    <input type="radio" id="instructor-average" name="instructor" value="Average">
+    <label for="instructor-average">Average</label>
+
+    <input type="radio" id="instructor-poor" name="instructor" value="Poor">
+    <label for="instructor-poor">Poor</label>
+
+    <p>Content Quality:</p>
+    <input type="radio" id="content-excellent" name="content" value="Excellent">
+    <label for="content-excellent">Excellent</label>
+
+    <input type="radio" id="content-good" name="content" value="Good">
+    <label for="content-good">Good</label>
+
+    <input type="radio" id="content-average" name="content" value="Average">
+    <label for="content-average">Average</label>
+
+    <input type="radio" id="content-poor" name="content" value="Poor">
+    <label for="content-poor">Poor</label>
+
+    <p>Difficulty Level:</p>
+    <label for="difficulty">Too Easy (1) --- Very Hard (5)</label>
+    <input type="range" id="difficulty" name="difficulty" min="1" max="5" value="3">
+
+</fieldset>
+
+
+
+        <!-- ======================================= -->
+        <!-- TODO 3: ملاحظاتك -->
+        <!-- ======================================= -->
+        <!-- <fieldset> -->
+        <!--     <legend>Your Feedback</legend> -->
+        <!--     "What did you like most?" textarea (required) -->
+        <!--     "What can be improved?" textarea -->
+        <!--     "Would you recommend?" radio (Yes/No/Maybe) -->
+        <!-- </fieldset> -->
+<fieldset>
+    <legend>Your Feedback</legend>
+
+    <p>What did you like most?</p>
+    <textarea id="liked" name="liked" rows="4" required></textarea>
+    <br><br>
+
+    <p>What can be improved?</p>
+    <textarea id="improved" name="improved" rows="4"></textarea>
+    <br><br>
+
+    <p>Would you recommend this course?</p>
+
+    <input type="radio" id="recommend-yes" name="recommend" value="Yes">
+    <label for="recommend-yes">Yes</label>
+
+    <input type="radio" id="recommend-no" name="recommend" value="No">
+    <label for="recommend-no">No</label>
+
+    <input type="radio" id="recommend-maybe" name="recommend" value="Maybe">
+    <label for="recommend-maybe">Maybe</label>
+
+</fieldset>
+
+        <!-- ======================================= -->
+        <!-- TODO 4: الموعد المفضل -->
+        <!-- ======================================= -->
+        <!-- <fieldset> -->
+        <!--     <legend>Preferred Schedule</legend> -->
+        <!--     Preferred time: select (Morning/Afternoon/Evening) -->
+        <!--     Preferred days: checkboxes (Sun/Mon/Tue/Wed/Thu) -->
+        <!-- </fieldset> -->
+
+<fieldset>
+    <legend>Preferred Schedule</legend>
+
+    <p>Preferred Lecture Time:</p>
+    <select id="preferred-time" name="preferred-time">
+        <option value="Morning">Morning</option>
+        <option value="Afternoon">Afternoon</option>
+        <option value="Evening">Evening</option>
+    </select>
+
+    <p>Preferred Days:</p>
+
+    <input type="checkbox" id="sunday" name="days" value="Sunday">
+    <label for="sunday">Sunday</label>
+
+    <input type="checkbox" id="monday" name="days" value="Monday">
+    <label for="monday">Monday</label>
+
+    <input type="checkbox" id="tuesday" name="days" value="Tuesday">
+    <label for="tuesday">Tuesday</label>
+
+    <input type="checkbox" id="wednesday" name="days" value="Wednesday">
+    <label for="wednesday">Wednesday</label>
+
+    <input type="checkbox" id="thursday" name="days" value="Thursday">
+    <label for="thursday">Thursday</label>
+
+</fieldset>
+
+
+
+        <!-- ======================================= -->
+        <!-- TODO 5: زرا الإرسال وإعادة التعيين -->
+        <!-- ======================================= -->
+        <!-- <button type="submit">Submit Survey</button> -->
+        <!-- <button type="reset">Clear</button> -->
+
+<button type="submit">Submit Survey</button>
+<button type="reset">Clear</button>
+
+    </form>
+
+</body>
+</html>

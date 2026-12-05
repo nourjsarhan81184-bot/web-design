@@ -1,0 +1,404 @@
+/* =============================================
+   الأسبوع 06 - المهمة 1: تنسيقات معرض الأعمال المتحرك
+   جامعة الأقصى - تصميم وإدارة مواقع الإنترنت 1
+   =============================================
+   أكمل جميع مهام TODO لإنشاء معرض أعمال (Portfolio) متحرك.
+*/
+
+/* إعادة الضبط (Reset) */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* =============================================
+   TODO 1: عرّف متغيرات CSS داخل :root
+   =============================================
+   عرّف المتغيرات التالية:
+   --primary: #4caf50
+   --primary-dark: #388e3c
+   --primary-light: rgba(76, 175, 80, 0.15)
+   --bg-dark: #0f0f1a
+   --bg-card: #1a1a2e
+   --bg-header: linear-gradient(135deg, #1a1a2e, #16213e)
+   --text-primary: #e0e0e0
+   --text-secondary: #888
+   --border-color: rgba(255, 255, 255, 0.06)
+   --radius: 12px
+   --radius-sm: 8px
+   --shadow: 0 5px 20px rgba(0, 0, 0, 0.3)
+   --shadow-glow: 0 5px 20px rgba(76, 175, 80, 0.3)
+   --transition: all 0.3s ease
+   --transition-slow: all 0.5s ease
+   --font: 'Inter', sans-serif
+*/
+
+:root {
+        --primary: #4caf50;
+    --primary-dark: #388e3c;
+    --primary-light: rgba(76, 175, 80, 0.15);
+    --bg-dark: #0f0f1a;
+    --bg-card: #1a1a2e;
+    --bg-header: linear-gradient(135deg, #1a1a2e, #16213e);
+    --text-primary: #e0e0e0;
+    --text-secondary: #888;
+    --border-color: rgba(255, 255, 255, 0.06);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    --shadow-glow: 0 5px 20px rgba(76, 175, 80, 0.3);
+    --transition: all 0.3s ease;
+    --transition-slow: all 0.5s ease;
+    --font: 'Inter', sans-serif;
+}
+
+body {
+        font-family: var(--font);
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+/* =============================================
+   TODO 2: شريط التنقل مع انتقالات عند التمرير (Hover)
+   =============================================
+   - ثابت في أعلى الصفحة
+   - Flexbox: الشعار في جهة والروابط في الجهة الأخرى
+   - للروابط خط سفلي ::after يتمدد (scale) عند التمرير
+*/
+
+.portfolio-nav {
+       position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: rgba(15, 15, 26, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-logo {
+       font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.nav-menu {
+        display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+       color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    position: relative;
+    transition: color 0.3s;
+}
+
+.nav-link::after {
+       content: "";
+    display: block;
+    height: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover {
+        color: var(--primary);
+}
+
+.nav-link:hover::after {
+        transform: scaleX(1);
+}
+
+/* =============================================
+   TODO 3: القسم الرئيسي (Hero) مع ظهور تدريجي بـ @keyframes
+   =============================================
+   عرّف حركة @keyframes fadeInUp
+   وطبّقها على عناصر القسم الرئيسي مع تأخيرات متتالية
+*/
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-section {
+    display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+text-align: center;
+padding: 0 20px;
+padding-top: 70px;
+background: var(--bg-header);
+}
+
+.hero-greeting {
+   font-size: 1.2rem;
+color: var(--primary);
+font-weight: 600;
+margin-bottom: 10px;
+animation: fadeInUp 0.8s ease-out both;
+}
+
+.hero-name {
+ font-size: 3.5rem;
+font-weight: 800;
+color: #fff;
+margin-bottom: 10px;
+animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.hero-role {
+    font-size: 1.5rem;
+color: var(--primary);
+font-weight: 600;
+margin-bottom: 15px;
+animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.hero-desc {
+    font-size: 1.1rem;
+color: var(--text-secondary);
+max-width: 500px;
+margin: 0 auto 30px;
+animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.hero-actions {
+   display: flex;
+gap: 15px;
+justify-content: center;
+animation: fadeInUp 0.8s ease-out 0.8s both;
+}
+
+.btn-hero-primary {
+    background: var(--primary);
+color: #fff;
+padding: 12px 30px;
+border-radius: var(--radius-sm);
+font-weight: 600;
+transition: var(--transition);
+}
+
+.btn-hero-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-hero-secondary {
+    border: 2px solid var(--primary);
+color: var(--primary);
+padding: 12px 30px;
+border-radius: var(--radius-sm);
+font-weight: 600;
+transition: var(--transition);
+}
+
+.btn-hero-secondary:hover {
+    background: var(--primary-light);
+}
+
+/* =============================================
+   TODO 4: بطاقات المهارات مع تكبير عند التمرير
+   =============================================
+   شبكة (Grid) من بطاقات المهارات تكبر عند التمرير
+*/
+
+.skills-section {
+   padding: 80px 40px;
+text-align: center;
+animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.section-title {
+   font-size: 2rem;
+color: #fff;
+margin-bottom: 10px;
+}
+
+.section-desc {
+    color: var(--text-secondary);
+margin-bottom: 50px;
+}
+
+.skills-grid {
+   display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+max-width: 900px;
+margin: 0 auto;
+}
+
+.skill-card {
+   background: var(--bg-card);
+border: 1px solid var(--border-color);
+border-radius: var(--radius);
+padding: 30px 20px;
+transition: var(--transition);
+cursor: pointer;
+}
+
+.skill-card:hover {
+    transform: scale(1.05);
+border-color: rgba(76, 175, 80, 0.3);
+box-shadow: var(--shadow-glow);
+}
+
+.skill-icon {
+   font-size: 2.5rem;
+margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    color: #fff;
+margin-bottom: 8px;
+}
+
+.skill-card p {
+   color: var(--text-secondary);
+font-size: 0.9rem;
+}
+
+/* =============================================
+   TODO 5: بطاقات المشاريع مع طبقة علوية (Overlay)
+   =============================================
+   بطاقات صور تظهر فوقها طبقة تدريجياً عند التمرير
+*/
+
+.projects-section {
+    padding: 80px 40px;
+text-align: center;
+background: rgba(255, 255, 255, 0.02);
+animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.projects-grid {
+    display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 25px;
+max-width: 1000px;
+margin: 0 auto;
+}
+
+.project-card {
+ position: relative;
+border-radius: var(--radius);
+overflow: hidden;
+cursor: pointer;
+aspect-ratio: 4 / 3;
+}
+
+.project-image {
+   width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.1);
+}
+
+.project-overlay {
+    position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: rgba(0, 0, 0, 0.7);
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+opacity: 0;
+transition: opacity 0.4s ease;
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+    
+
+.project-overlay h3 {
+   color: #fff;
+font-size: 1.2rem;
+margin-bottom: 8px;
+}
+
+.project-overlay p {
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.project-btn {
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.project-btn:hover {
+    background: var(--primary-dark);
+}
+
+/* =============================================
+   TODO 6: قسم التواصل والتذييل (Footer)
+   ============================================= */
+
+.contact-section {
+padding: 80px 40px;
+text-align: center;
+animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.contact-links {
+   display: flex;
+gap: 20px;
+justify-content: center;
+flex-wrap: wrap;
+}
+
+.contact-link {
+    background: var(--bg-card);
+border: 1px solid var(--border-color);
+padding: 12px 30px;
+border-radius: 25px;
+color: var(--text-primary);
+font-weight: 600;
+transition: var(--transition);
+}
+
+.contact-link:hover {
+    border-color: var(--primary);
+color: var(--primary);
+transform: translateY(-3px);
+}
+
+.portfolio-footer {
+text-align: center;
+padding: 25px;
+color: var(--text-secondary);
+font-size: 0.85rem;
+border-top: 1px solid var(--border-color);
+}
+

@@ -1,0 +1,103 @@
+/* TODO 1: التنسيق العام */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0f0f1a;
+    color: #ffffff;
+    padding: 30px;
+}
+
+/* TODO 2: حاوية البطاقات */
+.products-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+/* TODO 3: بطاقة المنتج */
+.product-card {
+    background: #1a1a2e;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    width: 300px;
+    position: relative;
+}
+
+/* صورة المنتج */
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+/* محتوى البطاقة */
+.product-info {
+    padding: 20px;
+}
+
+/* عنوان المنتج */
+.product-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+/* وصف المنتج */
+.product-info p {
+    color: #b0b0c0;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+/* سعر المنتج */
+.product-price {
+    color: #4caf50;
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* TODO 5: زر إضافة إلى السلة */
+.product-btn {
+    background: linear-gradient(135deg, #4caf50, #087f23);
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+/* TODO 6: تأثيرات المرور */
+.product-card:hover {
+    transform: translateY(-10px);
+    transition: transform 0.3s ease;
+}
+
+.product-btn:hover {
+    box-shadow: 0 0 15px rgba(76,175,80,0.7);
+    transform: scale(1.05);
+}
+
+/* TODO 7: شارة التخفيض */
+.discount-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #e53935;
+    color: #ffffff;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}

@@ -1,0 +1,291 @@
+
+/* =============================================
+   الأسبوع 06 - المهمة 2: مجموعة تأثيرات الأزرار في CSS
+   جامعة الأقصى - تصميم وإدارة مواقع الإنترنت 1
+   =============================================
+   أنشئ 8 أنماط مختلفة من الأزرار المتحركة.
+   أكمل جميع مهام TODO أدناه.
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #0f0f1a;
+    color: #e0e0e0;
+}
+
+/* تخطيط صفحة العرض */
+.buttons-showcase {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 50px 20px;
+}
+
+.showcase-title {
+    text-align: center;
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 50px;
+}
+
+.button-row {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+}
+
+.button-item {
+    text-align: center;
+    min-width: 180px;
+}
+
+.button-label {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: #555;
+}
+
+/* التنسيق الأساسي للأزرار */
+.btn {
+    padding: 14px 32px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    outline: none;
+}
+
+/* =============================================
+   الزر 1: تحريك التدرج اللوني (Gradient Shift)
+   ============================================= */
+
+.btn-gradient-shift {
+    background: linear-gradient(90deg, #4caf50, #2196f3, #4caf50);
+    background-size: 200% 100%;
+    background-position: left center;
+    color: #fff;
+    transition: background-position 0.5s ease;
+}
+
+.btn-gradient-shift:hover {
+    background-position: right center;
+}
+
+/* =============================================
+   الزر 2: رسم الحدود (Border Draw)
+   ============================================= */
+
+.btn-border-draw {
+    background: transparent;
+    color: #4caf50;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+}
+
+.btn-border-draw::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #4caf50;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.btn-border-draw::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #4caf50;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.btn-border-draw:hover {
+    border-left-color: #4caf50;
+    border-right-color: #4caf50;
+}
+
+.btn-border-draw:hover::before,
+.btn-border-draw:hover::after {
+    transform: scaleX(1);
+}
+
+/* =============================================
+   الزر 3: تعبئة منزلقة (Fill Slide)
+   ============================================= */
+
+.btn-fill-slide {
+    background: transparent;
+    color: #4caf50;
+    border: 2px solid #4caf50;
+}
+
+.btn-fill-slide::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: #4caf50;
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.btn-fill-slide:hover {
+    color: #fff;
+}
+
+.btn-fill-slide:hover::before {
+    transform: scaleX(1);
+}
+
+/* =============================================
+   الزر 4: تأثير التوهج (Glow)
+   ============================================= */
+
+.btn-glow {
+    background: #4caf50;
+    color: #fff;
+    transition: all 0.3s;
+}
+
+.btn-glow:hover {
+    box-shadow:
+        0 0 10px #4caf50,
+        0 0 25px #4caf50,
+        0 0 50px rgba(76,175,80,0.3);
+}
+
+/* =============================================
+   الزر 5: الارتداد (Bounce)
+   ============================================= */
+
+@keyframes bounceBtn {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    25% {
+        transform: translateY(-8px);
+    }
+
+    50% {
+        transform: translateY(0);
+    }
+
+    75% {
+        transform: translateY(-4px);
+    }
+}
+
+.btn-bounce {
+    background: #ff9800;
+    color: #fff;
+}
+
+.btn-bounce:hover {
+    animation: bounceBtn 0.6s ease;
+}
+
+/* =============================================
+   الزر 6: انزلاق الأيقونة (Icon Slide)
+   ============================================= */
+
+.btn-icon-slide {
+    background: #9c27b0;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.btn-icon {
+    width: 0;
+    overflow: hidden;
+    transition: width 0.3s, margin 0.3s;
+}
+
+.btn-icon-slide:hover .btn-icon {
+    width: 20px;
+    margin-right: 8px;
+}
+
+/* =============================================
+   الزر 7: الضغط ثلاثي الأبعاد (3D Press)
+   ============================================= */
+
+.btn-3d-press {
+    background: #e91e63;
+    color: #fff;
+    box-shadow:
+        0 6px 0 #ad1457,
+        0 8px 15px rgba(0,0,0,0.3);
+    transition: all 0.1s;
+}
+
+.btn-3d-press:active {
+    box-shadow:
+        0 2px 0 #ad1457,
+        0 3px 8px rgba(0,0,0,0.3);
+    transform: translateY(4px);
+}
+
+/* =============================================
+   الزر 8: حلقة النبض (Pulse Ring)
+   ============================================= */
+
+@keyframes pulseRing {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+.btn-pulse-ring {
+    background: #2196f3;
+    color: #fff;
+    position: relative;
+}
+
+.btn-pulse-ring::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px solid #2196f3;
+    border-radius: 8px;
+    opacity: 0;
+}
+
+.btn-pulse-ring:hover::after {
+    animation: pulseRing 1s ease-out infinite;
+}
+سس

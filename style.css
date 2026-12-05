@@ -1,0 +1,231 @@
+/* =============================================
+   الأسبوع 04 - ملف التنسيق المشترك
+   جامعة الأقصى - تصميم وإدارة مواقع الإنترنت 1
+   =============================================
+
+   هذا هو ملف CSS الخارجي لمهام الأسبوع 04.
+   أكمل المهام (TODO) أدناه لتنسيق السيرة الذاتية من المهمة الأولى (task-01).
+   اربط هذا الملف في صفحة HTML: <link rel="stylesheet" href="style.css">
+*/
+
+/* =============================================
+   TODO: إعادة الضبط والتنسيقات الأساسية (Reset & Base)
+   ============================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* TODO: نسّق العنصر body
+   
+   body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0f0f1a;
+    color: #e0e0e0;
+    line-height: 1.8;
+    padding: 0;
+    margin: 0;
+}
+
+
+/* =============================================
+   TODO: تنسيق حاوية السيرة الذاتية
+   ============================================= */
+
+/* TODO: نسّق .cv-container
+  
+.cv-container {
+    max-width: 800px;
+    margin: 30px auto;
+    background: #1a1a2e;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+}
+
+/* =============================================
+   TODO: رأس السيرة الذاتية
+   ============================================= */
+
+/* TODO: نسّق .cv-header
+   
+   .cv-header {
+    background: linear-gradient(135deg, #1a1a2e, #0f3d0f);
+    text-align: center;
+    padding: 40px 20px;
+}
+
+
+/* TODO: نسّق .cv-photo
+   
+   .cv-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid #4caf50;
+    box-shadow: 0 0 20px rgba(76,175,80,0.3);
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+
+/* TODO: نسّق .cv-name
+   
+   .cv-name {
+    color: #fff;
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+
+/* TODO: نسّق .cv-title
+   
+   .cv-title {
+    color: #4caf50;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+
+/* TODO: نسّق .cv-contact
+  
+   .cv-contact {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+
+/* =============================================
+   TODO: أقسام السيرة الذاتية
+   ============================================= */
+
+/* TODO: نسّق .cv-section
+   
+.cv-section {
+    padding: 25px 30px;
+}
+
+/* TODO: نسّق .cv-section-title
+   
+.cv-section-title {
+    color: #4caf50;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(76,175,80,0.2);
+}
+
+/* =============================================
+   TODO: قائمة المهارات (على شكل وسوم)
+   ============================================= */
+
+/* TODO: نسّق .skills-list
+   
+   .skills-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* TODO: نسّق .skills-list li
+
+  .skills-list li {
+    background: rgba(76,175,80,0.15);
+    color: #4caf50;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid rgba(76,175,80,0.3);
+}
+
+
+/* =============================================
+   TODO: جدول المؤهلات الدراسية
+   ============================================= */
+
+/* TODO: نسّق .cv-table
+   
+   .cv-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+
+/* TODO: نسّق .cv-table th
+   
+.cv-table th {
+    background: rgba(76,175,80,0.15);
+    color: #4caf50;
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: 600;
+}
+
+/* TODO: نسّق .cv-table td
+   
+   .cv-table td {
+    padding: 10px 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: #b0b0c0;
+}
+
+
+/* TODO: نسّق الصفوف بالتناوب
+   
+   .cv-table tbody tr:nth-child(even) {
+    background: rgba(255,255,255,0.03);
+}
+
+
+/* =============================================
+   TODO: الروابط
+   ============================================= */
+
+/* TODO: نسّق جميع الروابط (a)
+ a {
+    color: #4caf50;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+
+/* TODO: نسّق الرابط عند مرور الفأرة (a:hover)
+   a:hover {
+    color: #81c784;
+    text-decoration: underline;
+}       
+
+
+/* =============================================
+   TODO: قائمة المشاريع
+   ============================================= */
+
+/* TODO: نسّق .projects-list
+   .projects-list {
+    list-style: none;
+    padding: 0;
+}
+
+/* TODO: نسّق .projects-list li
+  .projects-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding-left: 15px;
+    position: relative;
+}
+
+
+/* TODO: نسّق .projects-list li::before
+  .projects-list li::before {
+    content: ">";
+    position: absolute;
+    left: 0;
+    color: #4caf50;
+    font-weight: bold;
+}

@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة الاختبار - JavaScript</title>
+    <link rel="stylesheet" href="quiz.css">
+    <script src="quiz.js" defer></script>
+</head>
+
+<body>
+
+    <!-- شاشة الاختبار -->
+    <div id="quizScreen">
+
+        <div class="quiz-header">
+            <div>
+                <span id="timerText">15</span>
+                <div id="timerFill"></div>
+            </div>
+
+            <div>
+                النتيجة:
+                <span id="scoreDisplay">0</span>
+            </div>
+        </div>
+
+        <div id="progressText">السؤال 1 من 10</div>
+
+        <div id="progressFill"></div>
+
+        <h2 id="questionText">جار تحميل السؤال...</h2>
+
+        <div id="optionsContainer">
+
+            <button class="option-btn">
+                <span class="option-text"></span>
+            </button>
+
+            <button class="option-btn">
+                <span class="option-text"></span>
+            </button>
+
+            <button class="option-btn">
+                <span class="option-text"></span>
+            </button>
+
+            <button class="option-btn">
+                <span class="option-text"></span>
+            </button>
+
+        </div>
+
+        <div id="feedback" class="feedback"></div>
+
+        <button id="nextBtn" disabled>السؤال التالي</button>
+
+    </div>
+
+    <!-- شاشة النتائج -->
+    <div id="resultsScreen" style="display: none;">
+
+        <h2>انتهى الاختبار!</h2>
+
+        <div id="resultPercentage">0%</div>
+
+        <p id="resultDetail"></p>
+
+        <div id="gradeMessage" class="grade-message"></div>
+
+        <button id="restartBtn">إعادة الاختبار</button>
+
+    </div>
+
+</body>
+</html>
