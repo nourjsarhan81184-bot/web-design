@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nour Jamal Sarhan - CV</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="cv-container">
+
+        <header class="cv-header">
+            <img src="https://via.placeholder.com/150"
+                 alt="Nour Jamal Sarhan"
+                 class="cv-photo">
+
+            <h1 class="cv-name">Nour Jamal Sarhan</h1>
+
+            <h2 class="cv-title">Management Information Systems</h2>
+
+            <p class="cv-contact">
+                Interested in Information Systems and Technology
+            </p>
+        </header>
+
+        <section class="cv-section">
+            <h2 class="cv-section-title">About Me</h2>
+
+            <p>
+                I am interested in Information Systems, technology,
+                and developing my computer skills. I enjoy learning
+                new things and improving my abilities.
+            </p>
+        </section>
+
+        <section class="cv-section">
+            <h2 class="cv-section-title">Skills</h2>
+
+            <ul class="skills-list">
+                <li>Working Under Pressure</li>
+                <li>Time Management</li>
+                <li>Computer Skills</li>
+                <li>Decision Making</li>
+                <li>Communication</li>
+            </ul>
+        </section>
+
+        <section class="cv-section">
+            <h2 class="cv-section-title">Education</h2>
+
+            <table class="cv-table">
+                <thead>
+                    <tr>
+                        <th>Year</th>
+                        <th>University</th>
+                        <th>Degree</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>2021</td>
+                        <td>Al-Aqsa University</td>
+                        <td>High School</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+
+</body>
+</html>
