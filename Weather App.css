@@ -1,0 +1,125 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #0f0f1a;
+    color: white;
+    margin: 0;
+    padding: 30px;
+}
+
+header {
+    text-align: center;
+    border-bottom: 2px solid #ffc107;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #ffc107;
+}
+
+header p {
+    color: #aaaaaa;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+input {
+    flex: 1;
+    padding: 18px;
+    background-color: #1a1a2e;
+    border: 2px solid #333344;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    background-color: #ffc107;
+    color: black;
+    border: none;
+    padding: 18px 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #e0a800;
+}
+
+.recent-title {
+    color: #888899;
+    margin-top: 25px;
+}
+
+#recentList button {
+    margin: 5px;
+}
+   
+
+#weatherCard,
+#forecastSection {
+    background-color: #1a1a2e;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 12px;
+}
+
+#weatherCard {
+    text-align: center;
+}
+
+#weatherIcon {
+    width: 100px;
+}
+
+#forecastRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.forecast-item {
+    background-color: #25253a;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    flex: 1;
+    min-width: 120px;
+}
+
+#errorMessage {
+    color: #ff5555;
+}
+
+#loading {
+    color: #ffc107;
+}
+
+footer {
+    text-align: center;
+    color: #777788;
+    margin-top: 40px;
+    border-top: 1px solid #333344;
+    padding-top: 15px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    input,
+    button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="Weather App.css">
+</head>
+<body>
+
+    <div class="search-box">
+        <input type="text" id="cityInput" placeholder="اكتب اسم المدينة (مثلاً: London أو Gaza أو Tokyo)...">
+        <button id="searchBtn">بحث</button>
+    </div>
+
+    <p class="recent-title">عمليات البحث الأخيرة</p>
+    <div id="recentList"></div>
+
+    <p id="loading" style="display: none;">جاري تحميل بيانات الطقس...</p>
+    <p id="errorMessage"></p>
+
+    <section id="weatherCard" style="display: none;">
+        <h2 id="cityName"></h2>
+        <img id="weatherIcon" src="" alt="Weather Icon">
+        <h2 id="temperature"></h2>
+        <p id="description"></p>
+        <p>درجة الحرارة المحسوسة: <span id="feelsLike"></span></p>
+        <p>الرطوبة: <span id="humidity"></span></p>
+        <p>سرعة الرياح: <span id="windSpeed"></span></p>
+        <p>الضغط الجوي: <span id="pressure"></span></p>
+    </section>
+
+    <section id="forecastSection" style="display: none;">
+        <h2>توقعات الطقس لـ 5 أيام</h2>
+        <div id="forecastRow"></div>
+    </section>
+
+    <script src="Weather App.js"></script>
+</body>
+</html>
