@@ -1,0 +1,97 @@
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام حجز مواعيد مناقشة المشاريع النهائية</title>
+    <link rel="stylesheet" href="Appointment Booking.css">
+</head>
+<body>
+
+    <header>
+        <h1>نظام حجز مواعيد مناقشة المشاريع النهائية</h1>
+        <p>احجز موعد مناقشة مشروعك بسهولة</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>حجز موعد المناقشة</h2>
+
+            <label for="courseSelect">المساق:</label>
+            <select id="courseSelect" required>
+                <option value="">اختاري المساق</option>
+            </select>
+
+            <label for="lecturerSelect">المحاضر:</label>
+            <select id="lecturerSelect" disabled required>
+                <option value="">اختاري المحاضر</option>
+            </select>
+
+            <label for="daySelect">يوم المناقشة:</label>
+            <select id="daySelect" disabled required>
+                <option value="">اختاري اليوم</option>
+            </select>
+
+            <button type="button" id="showTimesBtn">
+                عرض المواعيد المتاحة
+            </button>
+
+            <div id="timeSlots"></div>
+
+            <p id="message" role="status"></p>
+        </section>
+
+        <section id="studentFormSection" hidden>
+            <h2>بيانات الطالب</h2>
+
+            <form id="bookingForm">
+
+                <label for="studentName">الاسم الكامل:</label>
+                <input
+                    type="text"
+                    id="studentName"
+                    minlength="3"
+                    maxlength="100"
+                    pattern="[ء-يA-Za-z ]+"
+                    required>
+                <span class="error" id="nameError"></span>
+
+                <label for="studentId">الرقم الجامعي:</label>
+                <input
+                    type="text"
+                    id="studentId"
+                    inputmode="numeric"
+                    minlength="8"
+                    maxlength="8"
+                    pattern="[0-9]{8}"
+                    required>
+                <span class="error" id="idError"></span>
+
+                <label for="studentEmail">البريد الإلكتروني:</label>
+                <input
+                    type="email"
+                    id="studentEmail"
+                    maxlength="100"
+                    required>
+                <span class="error" id="emailError"></span>
+
+                <label for="projectTitle">عنوان المشروع:</label>
+                <input
+                    type="text"
+                    id="projectTitle"
+                    minlength="5"
+                    maxlength="100"
+                    required>
+                <span class="error" id="titleError"></span>
+
+                <button type="submit">تأكيد الحجز</button>
+
+            </form>
+        </section>
+    </main>
+
+    <script src="Appointment Booking.js"></script>
+</body>
+</html>
